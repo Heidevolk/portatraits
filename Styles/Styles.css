@@ -1,0 +1,342 @@
+/* --- Variables de Color (La paleta Dark Mode + Vinotinto) --- */
+:root {
+    --bg-oscuro: #0a0a0a;       /* Fondo principal casi negro */
+    --bg-tarjetas: #141414;     /* Fondo ligeramente más claro para tarjetas */
+    --vinotinto: #7c0a1b;       /* Tu color acento principal (rojo oscuro elegante) */
+    --vinotinto-brillo: #b30f28;/* Versión más brillante para hovers */
+    --texto-claro: #e0e0e0;     /* Texto principal (casi blanco) */
+    --texto-mutado: #a3a3a3;    /* Texto secundario (gris) */
+    --borde-suave: #2a2a2a;     /* Bordes sutiles */
+}
+
+/* --- Reseteo y Estilos Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Usamos fuentes del sistema para que cargue volando */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    scroll-behavior: smooth; /* Desplazamiento suave al dar clic en el menú */
+}
+
+body {
+    background-color: var(--bg-oscuro);
+    color: var(--texto-claro);
+    line-height: 1.6;
+    overflow-x: hidden; /* Evita scroll horizontal */
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* --- Barra de Navegación --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    background-color: rgba(10, 10, 10, 0.95); /* Fondo semi-transparente */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--borde-suave);
+    backdrop-filter: blur(10px); /* Efecto de desenfoque moderno */
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+.logo span { color: var(--vinotinto); }
+
+.navbar nav a {
+    margin-left: 2rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.navbar nav a:hover { color: var(--vinotinto); }
+
+/* --- Componentes y Utilidades --- */
+.resaltado {
+    color: var(--vinotinto);
+    /* Un resplandor sutil al texto destacado */
+    text-shadow: 0 0 15px rgba(124, 10, 27, 0.4);
+}
+
+.btn-primario {
+    display: inline-block;
+    padding: 12px 28px;
+    background-color: transparent;
+    color: var(--vinotinto);
+    border: 2px solid var(--vinotinto);
+    font-weight: 700;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+}
+
+/* Efecto Hover agresivo y elegante para el botón */
+.btn-primario:hover {
+    background-color: var(--vinotinto);
+    color: var(--texto-claro);
+    box-shadow: 0 0 20px rgba(179, 15, 40, 0.6); /* Resplandor rojo intenso */
+    transform: translateY(-3px); /* Se levanta un poco */
+}
+
+.btn-secundario {
+    display: inline-block;
+    padding: 12px 28px;
+    color: var(--texto-mutado);
+    border: 2px solid var(--borde-suave);
+    font-weight: 700;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+    margin-left: 10px;
+}
+
+.btn-secundario:hover {
+    border-color: var(--texto-claro);
+    color: var(--texto-claro);
+    background-color: var(--borde-suave);
+}
+
+.seccion-contenedor {
+    padding: 100px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.titulo-seccion {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    text-align: center;
+    position: relative;
+}
+
+/* Pequeña línea vinotinto debajo de los títulos */
+.titulo-seccion::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--vinotinto);
+    margin: 15px auto 0;
+}
+
+/* --- Sección HERO --- */
+.hero {
+    height: 90vh; /* Ocupa casi toda la pantalla */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 10%;
+    max-width: 1000px;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--texto-mutado);
+    max-width: 600px;
+    margin-bottom: 2rem;
+}
+
+/* Badges del Hero */
+.stack-hero {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    background-color: rgba(124, 10, 27, 0.15); /* Fondo vinotinto muy transparente */
+    color: var(--vinotinto-brillo);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid rgba(124, 10, 27, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+/* --- Sección SOBRE MÍ --- */
+.contenido-sobre-mi {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contenido-sobre-mi h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: var(--vinotinto-brillo);
+}
+
+.contenido-sobre-mi p {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    color: var(--texto-mutado);
+}
+
+/* --- Sección EXPERIENCIA (Grid de Tarjetas) --- */
+.grid-experiencia {
+    display: grid;
+    /* Grid responsivo: se adapta automáticamente a 1, 2 o 3 columnas */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.tarjeta-proyecto {
+    background-color: var(--bg-tarjetas);
+    border: 1px solid var(--borde-suave);
+    border-radius: 12px;
+    padding: 30px;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden; /* Para contener el efecto de resplandor */
+}
+
+/* Efecto Hover SÚPER CHIMBA para las tarjetas */
+.tarjeta-proyecto:hover {
+    transform: translateY(-7px); /* Se levanta */
+    border-color: var(--vinotinto); /* El borde se vuelve rojo */
+    /* Un resplandor rojo sutil que sale de la tarjeta */
+    box-shadow: 0 10px 30px -10px rgba(124, 10, 27, 0.5);
+}
+
+/* Un pequeño degradado vinotinto en la parte superior de la tarjeta al hacer hover */
+.tarjeta-proyecto::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(124, 10, 27, 0.06), transparent 40%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+    z-index: 0;
+}
+.tarjeta-proyecto:hover::before { opacity: 1; }
+
+
+.contenido-tarjeta { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; }
+
+.etiqueta {
+    color: var(--vinotinto-brillo);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.contenido-tarjeta h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--texto-claro);
+}
+
+.contenido-tarjeta p {
+    color: var(--texto-mutado);
+    font-size: 1rem;
+    margin-bottom: auto; /* Empuja los chips hacia abajo */
+    padding-bottom: 20px;
+}
+
+.tecnologias-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto; /* Asegura que queden al final de la tarjeta */
+}
+
+.tecnologias-chips span {
+    font-size: 0.8rem;
+    background-color: var(--borde-suave);
+    color: var(--texto-mutado);
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+/* --- Footer Contacto --- */
+.footer-contacto {
+    text-align: center;
+    padding: 100px 20px 50px;
+    background-color: #080808; /* Un poco más oscuro que el fondo principal */
+    border-top: 1px solid var(--borde-suave);
+}
+
+.footer-contacto h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: var(--vinotinto-brillo);
+}
+
+.footer-contacto p {
+    color: var(--texto-mutado);
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+}
+
+.enlaces-contacto {
+    margin-bottom: 60px;
+}
+
+.copyright {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* --- ANIMACIONES CHIMBAS (Scroll Reveal) --- */
+/* Estado inicial: oculto, desplazado hacia abajo y un poco inclinado */
+.hidden {
+    opacity: 0;
+    transform: translateY(50px) scale(0.98);
+    /* Una transición suave y elástica (cubic-bezier) */
+    transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Estado final: visible y en su posición original */
+.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* --- Media Queries (Para celulares) --- */
+@media (max-width: 768px) {
+    .navbar { padding: 1rem 5%; }
+    .navbar nav { display: none; /* Ocultamos menú en móvil por simplicidad ahora */ }
+    .hero h1 { font-size: 2.8rem; }
+    .hero { height: auto; padding: 150px 5% 100px; }
+    .titulo-seccion { font-size: 2rem; }
+    .footer-contacto h2 { font-size: 2rem; }
+    .btn-secundario { margin-left: 0; margin-top: 15px; display: block; }
+}
+/* --- Fondo de Estrellas Animado --- */
+#canvas-estrellas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1; /* Lo manda al fondo de todo */
+    pointer-events: none; /* Evita que el canvas bloquee los clics en la página */
+}
